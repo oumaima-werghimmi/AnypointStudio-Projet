@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="1fef714b-ee78-4639-bd57-e68ed916e00b" >
+		<http:listener-connection host="localhost" port="8081" />
+	</http:listener-config>
+	<http:request-config name="HTTP_Request_configuration" doc:name="HTTP Request configuration" doc:id="92744179-4101-4a21-885f-e884d79e7c51" basePath="/service">
+		<http:request-connection host="localhost" port="8020" />
+	</http:request-config>
+	<flow name="consumerFlow" doc:id="7aafd5f7-d221-49ce-84bb-e1cb3a1ecce7" >
+		<http:listener doc:name="Listener" doc:id="c363ca35-f7f1-478c-9d22-bf2d752f97ae" config-ref="HTTP_Listener_config" path="consumer/{id}"/>
+		<set-variable value="#[attributes.uriParams.id]" doc:name="Set Variable" doc:id="b4f3b2e1-13e4-43f3-be5b-a57c3c41e18c" variableName="id"/>
+		<http:request method="GET" doc:name="Request" doc:id="76f43075-514e-41e5-8438-fba45066071e" config-ref="HTTP_Request_configuration" path='#["/medicament/" ++ vars.id]'/>
+	</flow>
+</mule>
